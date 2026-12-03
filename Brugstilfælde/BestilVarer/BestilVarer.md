@@ -1,6 +1,4 @@
-# Hovedspørgsmål
-Hvordan kan sandsynligheden for misbrug af WebGoat.NET reduceres inden for en projektperiode på tre
-uger?
+# Hvordan kan sandsynligheden for misbrug af WebGoat.NET reduceres inden for en projektperiode på tre uger?
 
 Projektet skal omfatte:
 • En metodisk analyse af applikationens sikkerhed.
@@ -16,7 +14,7 @@ Den overordnede metode omfatter seks trin:
 Brugstilfælde → Misbrugstilfælde → Risikovurdering → Trusselsmodellering → Implementering af
 sikkerhedsforbedringer → Verifikation
 
-### Hvilke centrale brugstilfælde kan identificeres i WebGoat.NET? (Brugstilfælde)
+## Hvilke centrale brugstilfælde kan identificeres i WebGoat.NET? (Brugstilfælde)
 
 **Kontekst: ???**
 
@@ -34,6 +32,10 @@ sikkerhedsforbedringer → Verifikation
 Her er der anvendt en aktivbaseret tilgang, da vi i forvejen har indsigt i hvilke data systemet opererer med. Vi kan derved være konkrete med misbrugstilfælde. Hvorimod den hændelsesbaserede...
 
 **Misbrugstilfælde:** Uautoriseret adgang til andre brugeres ordrer, leveringsoplysninger og kortdata.
+
+- flere tilfælde?
+- flere tilfælde?
+- ...
 
 **Forudsætning:** Aktør har adgang til applikationen med brugerkonto og kompetencer inden for misbrug af it-systemer.
 
@@ -80,12 +82,6 @@ DIAGRAMMER
 De tre områder repræsenteres af henholdsvis 1) objektmodellen, 2) aktørerne, som er i kontakt
 med systemet, og 3) use cases.
 
-objektmodel: afspejler virkeligheded. her modellerer vi ikke objekterr i programmet. men de ting som systemt skal afspejle i virkleigheden.
-1 stamdata, 2 samlende objekter
-
-domænodel. mere genral oversigt hvilke objekter og klasser syatemt skal indolde
-
-
 **Arkitektur og tillidsgrænser:**
 - Browser (kunde/angriber)
 - API / Webapplikation (ordre- og checkout-logik)
@@ -105,13 +101,17 @@ STRID DIAGRAM DFD
 Information Disclosure (Videregivelse af information) 
 Trussel / interaktion: En autentificeret bruger forespørger ordre-, leverings- eller kortdata via API'et, og API'et henter og udleverer data fra databasen uden at kontrollere, om ordren/dataene faktisk tilhører den anmodende bruger. 
 
-Aktiver: Ordredata, personlige oplysninger, leveringsadresse og betalingskortoplysninger. 
+**Aktiver:**: Ordredata, personlige oplysninger, leveringsadresse og betalingskortoplysninger. 
 
-Udledt sikkerhedskrav: API'et skal validere ejerskab/rettighed for den aktuelle bruger på enhver forespørgsel om ordre-, leverings- og kortdata, før data returneres. 
+**Udledt sikkerhedskrav:**: API'et skal validere ejerskab/rettighed for den aktuelle bruger på enhver forespørgsel om ordre-, leverings- og kortdata, før data returneres. 
 
 A01:2025 Broken Access Control
 IDOR
 BRUGT TAINT ANALYSIS MED SECURTIY CODE SCAN
+objektmodel: afspejler virkeligheded. her modellerer vi ikke objekterr i programmet. men de ting som systemt skal afspejle i virkleigheden.
+1 stamdata, 2 samlende objekter
+
+domænodel. mere genral oversigt hvilke objekter og klasser syatemt skal indolde???????
 
 
 ## Hvordan kan sandsynligheden for de prioriterede misbrugstilfælde reduceres gennem forbedringer af applikationens implementering? (Implementering af sikkerhedsforbedringer)
@@ -135,8 +135,18 @@ Vi har verificeret ændringen ved at teste applikationen efter implementeringen.
 
 
 
-
-
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 
 UNIT TESTS?
@@ -230,3 +240,5 @@ Erhvervsstyrelsens
 IT-risikovurderingsværktøj
 i risikostying doc er der eksmepler nederst røv fedt
 ISO 27005 lol til det her
+
+De sidste 5 CICD pipeline / unit tests
