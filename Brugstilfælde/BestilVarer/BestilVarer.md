@@ -1,5 +1,3 @@
-# Hvordan kan sandsynligheden for misbrug af WebGoat.NET reduceres inden for en projektperiode på tre uger?
-
 Projektet skal omfatte:
 • En metodisk analyse af applikationens sikkerhed.
 • Identifikation og prioritering af relevante sikkerhedsproblemer.
@@ -14,75 +12,118 @@ Den overordnede metode omfatter seks trin:
 Brugstilfælde → Misbrugstilfælde → Risikovurdering → Trusselsmodellering → Implementering af
 sikkerhedsforbedringer → Verifikation
 
-## Hvilke centrale brugstilfælde kan identificeres i WebGoat.NET? (Brugstilfælde)
+## Brugstilfælde
 
-**Kontekst: ???**
+Hændelsesbaseret tilgang...
 
-**Brugstilfælde:** Bestil varer til levering.
+**Brugstilfælde: 1** Bestil varer til levering.
 
 **Forudsætning:** Kunde har oprettet en konto.
 
-**Beskrivelse:** Kunde fylder kurven med ønskede varer. Kunden går til checkout, udfylder personlige oplysninger og betalingskort. Kunde placerer ordrer og får en kvittering.
+**Forløb:** Kunde fylder kurven med ønskede varer. Kunden går til checkout, udfylder personlige oplysninger og betalingskort. Kunde placerer ordrer og får en kvittering.
 
 **Aktiver:** Betalingskort værdier, personlige oplysninger, Varer og leveringsadresse. 
 
+**Forventet resultat:**
 
-## Hvordan kan de identificerede brugstilfælde misbruges? (Misbrugstilfælde)
 
-Her er der anvendt en aktivbaseret tilgang, da vi i forvejen har indsigt i hvilke data systemet opererer med. Vi kan derved være konkrete med misbrugstilfælde. Hvorimod den hændelsesbaserede...
+## Misbrugstilfælde
 
-**Misbrugstilfælde:** Uautoriseret adgang til andre brugeres ordrer, leveringsoplysninger og kortdata.
+**Misbrugstilfælde:**
 
-- flere tilfælde?
-- flere tilfælde?
-- ...
+- Uautoriseret adgang til andre brugeres ordrer, leveringsoplysninger og kortdata.
+
+- Manipulation af ordre- eller prisoplysninger under bestilling (f.eks. ændre varepris til 0 kr. eller ændre leveringsadresse på en eksisterende ordre).
+
+**Tilknyttet brugstilfælde: 1**
 
 **Forudsætning:** Aktør har adgang til applikationen med brugerkonto og kompetencer inden for misbrug af it-systemer.
 
-**Beskrivelse:** Den ondsindede aktør tilgår bestillings- eller ordreoversigten i applikationen og forsøger at fremsøge eller tilgå ordrer, der tilhører andre kunder, for derigennem at få vist fortrolige aktiver i form af ordredetaljer, personlige oplysninger, leveringsadresse samt gemte betalingskortoplysninger.
+**Forløb:** Den ondsindede aktør tilgår bestillings- eller ordreoversigten i applikationen og forsøger at fremsøge eller tilgå ordrer, der tilhører andre kunder, for derigennem at få vist fortrolige aktiver i form af ordredetaljer, personlige oplysninger, leveringsadresse samt gemte betalingskortoplysninger.
 
-**Foranstaltning:** Systemet verificerer, at en bruger er logget ind på sin konto (autentifikation), før ordre- og checkout-funktioner kan tilgås.
-
-**Bemærkning:** Truslen udgør et direkte brud på fortroligheden af kundernes personlige og finansielle aktiver. Hvis adgangskontrollen på ordreniveau ikke håndhæves korrekt, kan enhver bruger med adgang til systemet potentiel tilgå andre kunders historik og oplysninger.
+**Konsekvens:** Truslen udgør et direkte brud på fortroligheden af kundernes personlige og finansielle aktiver. Hvis adgangskontrollen på ordreniveau ikke håndhæves korrekt, kan enhver bruger med adgang til systemet potentiel tilgå andre kunders historik og oplysninger.
 
 
-## Hvilke misbrugstilfælde bør prioriteres på baggrund af en risikovurdering? (Risikovurdering)
+## Risikovurdering
 
 Til udarbejdelsen er der anvendt en kvalitativ tilgang, da vi ikke har fuld indsigt i virksomhedens aktiver.
 
-**DREAD:** ???
+**Konsekvensskala:**
+
+**1 Ubetydelig:** Misbrugstilfældet påvirker kun uvæsentlig information uden reel værdi for brugere eller drift og kræver minimal indsats at rette.
+
+**2 Begrænset:** Misbrugstilfældet giver en aktør adgang til eller mulighed for at ændre enkelte ikke-følsomme oplysninger uden at påvirke centrale brugstilfælde eller skabe nævneværdig forretningsmæssig skade.
+
+**3 Alvorlig:** Misbrugstilfældet påvirker fortrolighed, integritet eller tilgængelighed i et begrænset omfang – f.eks. for enkelte brugere, med afgrænsede data eller som en midlertidig forringelse af et brugstilfælde, der kan håndteres uden større drifts- eller forretningsmæssig skade.
+
+**4 Farligt:** Misbrugstilfældet rammer et centralt aktiv med et betydeligt brud på fortrolighed, integritet eller tilgængelighed – f.eks. læk eller ændring af følsomme oplysninger på tværs af flere brugere, uautoriseret brug af privilegerede funktioner, mærkbart tillidstab eller længerevarende påvirkning af et centralt brugstilfælde.
+
+**5 Katastrofalt:** Misbrugstilfældet kompromitterer hele applikationens værdi og kerneaktiver – f.eks. tab eller ødelæggelse af samtlige data, omfattende økonomisk skade eller alvorlige lovmæssige konsekvenser
+
+**Sandsynlighedsskala:**
+
+**1 Usandsynligt:** Kræver meget specielle eller urealistiske omstændigheder og typisk en høj grad af målrettet indsats eller specialviden, som sjældent forekommer i systemets brug.
+
+**2 sjældent:** Kræver særlige forudsætninger, bestemte roller eller en vis teknisk/målrettet indsats fra en aktør, før det kan lade sig gøre.
+
+**3 Muligt:** Kan lade sig gøre under almindelig brug, men kræver en moderat indsats, bestemte betingelser eller grundlæggende kendskab til systemets måde at fungere på.
+
+**4 Sandsynligt:** Ligger tæt på normal brug og kræver kun begrænset indsats eller simpel nysgerrighed fra en aktør uden særlige forudsætninger.
+
+**5 Næsten sikkert:** Er direkte tilgængeligt uden særlige kompetencer eller forudsætninger og sker let ved almindelig eksponering.
 
 **Risiko:** Konsekvens x sandsynlighed = Risiko
 
 <img src="RisikoMatrix.png" alt="Risikomatrice" width="600" />
 
-**Konsekvens:** 4 – Farligt
+Misbrugstilfælde 1
 
-Misbrugstilfældet involverer personlige oplysninger, leveringsoplysninger og betalingskortoplysninger, hvilket kan medføre alvorlige økonomiske, juridiske og omdømmemæssige konsekvenser for forretningen og kunderne.
-
+**Konsekvens:** 4 – farligt
 
 **Sandsynlighed:** 3 - Muligt
 
-En angriber skal blot have adgang som bruger i systemet, og hvis der mangler ejerskabskontrol på ordreopslag, er det et realistisk scenarie at forsøge. 
+**begrundelse:** Misbrugstilfældet kan medføre læk af følsomme kundoplsyninger på tværs af flere brugere, hvilket skaber stort tillidstab og potentielle lovmæssige konsekvenser (4). Det vurderes som muligt (3), da det foregår gennem normale brugerfunktioner efter oprettelse af konto, men kræver en moderat indsats samt den betingelse, at systemet ikke begrænser adgangen på ordreniveau.
 
 **Beregnet risiko:** 12 Høj
 
-**Evaluering / prioritering:** Risikoen vurderes som høj og prioriteres videre til minimering. 
+**Håndtering:** Risikoen søges minimeret ved at gå videre til Trusselsmodellering og efterfølgende implementere relevante sikkerhedsforbedringer. 
+
+
+**Misbrugstilfælde 2**
+
+**Konsekvens:** 3 – Alvorligt
+
+**Sandsynlighed:** 3 - Muligt
+
+**begrundelse:** Misbrugstilfældet påvirker integriteten af en enkelt ordre med et afgrænset økonomisk tab og en midlertidig forringelse af bestillingsprocessen (3). Det vurderes som muligt (3), da det foregår i det almindelige bestillingsforløb, men kræver en moderat indsats og grundlæggende kendskab til, hvordan bestillingen afvikles.
+
+**Beregnet risiko:** 9 Høj
+
 
 **Håndtering:** Risikoen søges minimeret ved at gå videre til Trusselsmodellering og efterfølgende implementere relevante sikkerhedsforbedringer. 
 
-**usikkerhed, antagelser og manglende viden:**
-Risikovurderingen er gennemført med et kvalitativt grundlag med fokus på at prioritere misbrugstilfælde frem for præcise risikoværdier. vurderingen bygger på antagelsen om, at enhver autenficieret bruger kan forsøge at tilgå andre kunders ordrer og tilhørende oplysniger. Derudover er der usikkerhed omkring den præcise forretningsmæssige og juridiske omkostning. 
+**Antagelser**
+
+- For brugstilfælde 1 antages det at følsomme oplysninger fremgår via kvittering/ordreroversigten.
+
+- 
+
+**usikkerhed og manglende viden:**
+
+- Usikkerhed om systemets interne kontroller (MT 1.1 og 1.2): Da vurderingen foretages ud fra systemets overordnede funktioner før den tekniske analyse, ved vi endnu ikke, hvilke kontroller der allerede forhindrer uautoriseret adgang til ordrer eller sikrer, at ordre- og prisoplysninger ikke kan manipuleres. Dette afklares i næste trin gennem trusselsmodelleringen.
+
+
+**Evaluering / prioritering:**
+
+Højest prioriteret (MT 1 – Score 12): Uautoriseret adgang til andre brugeres ordrer og betalingsdata prioriteres øverst til videre analyse i trusselsmodelleringen (STRIDE), fordi konsekvensen ved et brud på fortroligheden af følsomme kundedata er høj (4), og adgangskravet kun er en almindelig brugerkonto.
+
+Sekundær prioritering / evt. afgrænsning (MT 1.2 – Score 9): Manipulation af ordre- og prisoplysninger tages med som næste prioritet, hvis tidsrammen på tre uger tillader det. Fravælges det af tidsmæssige årsager, dokumenteres det som et projektmæssigt fravalg (ikke en formel risikoaccept på vegne af en risikoejer).
+
+
 
 ## Trusselsmodellering
-DIAGRAMMER
-1. Hvilke dele af virkeligheden skal afspejles i systemet?
-2. Hvem skal bruge systemet?
-3. Til hvad skal systemet anvendes og især hvorfor?
-De tre områder repræsenteres af henholdsvis 1) objektmodellen, 2) aktørerne, som er i kontakt
-med systemet, og 3) use cases.
 
-**Arkitektur og tillidsgrænser:**
+**Arkitektur / Komponenter:**
 - Browser (kunde/angriber)
 - API / Webapplikation (ordre- og checkout-logik)
 - Database (ordrer, kunder, leveringsadresser, betalingskortdata). 
@@ -114,7 +155,7 @@ objektmodel: afspejler virkeligheded. her modellerer vi ikke objekterr i program
 domænodel. mere genral oversigt hvilke objekter og klasser syatemt skal indolde???????
 
 
-## Hvordan kan sandsynligheden for de prioriterede misbrugstilfælde reduceres gennem forbedringer af applikationens implementering? (Implementering af sikkerhedsforbedringer)
+## Implementering af sikkerhedsforbedringer
 
 Implementering
 Med udgangspunkt i den identificerede risiko (12 – Høj) og STRIDE-truslen Information Disclosure (IDOR / manglende ejerskabskontrol på ordreniveau) har vi implementeret server-side ejerskabskontrol i OrderRepository og opdateret CheckoutController, så ordrer kun udleveres, hvis de tilhører den aktuelt autentificerede bruger. Det sikrer, at et ordre-ID sendt fra klienten ikke i sig selv giver adgang til andres data.
