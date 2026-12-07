@@ -76,18 +76,7 @@ Til udarbejdelsen er der anvendt en kvalitativ tilgang, da vi ikke har fuld inds
 
 <img src="RisikoMatrix.png" alt="Risikomatrice" width="600" />
 
-Misbrugstilfælde 1
-
-**Konsekvens:** 4 – farligt
-
-**Sandsynlighed:** 3 - Muligt
-
-**begrundelse:** Misbrugstilfældet kan medføre læk af følsomme kundoplsyninger på tværs af flere brugere, hvilket skaber stort tillidstab og potentielle lovmæssige konsekvenser (4). Det vurderes som muligt (3), da det foregår gennem normale brugerfunktioner efter oprettelse af konto, men kræver en moderat indsats samt den betingelse, at systemet ikke begrænser adgangen på ordreniveau.
-
-**Beregnet risiko:** 12 Høj
-
-**Håndtering:** Risikoen søges minimeret ved at gå videre til Trusselsmodellering og efterfølgende implementere relevante sikkerhedsforbedringer. 
-
+c
 
 **Misbrugstilfælde 2**
 
@@ -133,18 +122,24 @@ Sekundær prioritering / evt. afgrænsning (MT 1.2 – Score 9): Manipulation af
 **Tillidsgrænse 2:** Logisk/fysisk afgrænsning mellem applikationslogikken og datalageret, hvor data udveksles og gemmes. 
 
 
-<img src="Arkitekturdiagram.png" alt="Risikomatrice" width="600" />
+<img src="dia1.png" alt="Risikomatrice" width="600" />
 
 
-Relevante STRIDE-trusler og sikkerhedskrav
-STRID DIAGRAM DFD
-
-Information Disclosure (Videregivelse af information) 
+Information Disclosure
 Trussel / interaktion: En autentificeret bruger forespørger ordre-, leverings- eller kortdata via API'et, og API'et henter og udleverer data fra databasen uden at kontrollere, om ordren/dataene faktisk tilhører den anmodende bruger. 
 
-**Aktiver:**: Ordredata, personlige oplysninger, leveringsadresse og betalingskortoplysninger. 
 
 **Udledt sikkerhedskrav:**: API'et skal validere ejerskab/rettighed for den aktuelle bruger på enhver forespørgsel om ordre-, leverings- og kortdata, før data returneres. 
+
+<img src="dia2.png" alt="Risikomatrice" width="600" />
+
+
+Tampering 
+Trussel / interaktion: En aitentificeret bruger ændre i sin ordrerforsprøgsel. Aktøren kan gennefører en ordrer med et lavere prissæt.
+
+
+**Udledt sikkerhedskrav:** API'et må ikke stole på priser, rabatter eller ordrebeløb sendt fra klienten, men skal beregne og validere dem på serversiden ud fra autoritative data i databasen.
+
 
 A01:2025 Broken Access Control
 IDOR
