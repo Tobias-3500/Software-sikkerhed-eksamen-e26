@@ -3,9 +3,6 @@
 øvelser
 
 
-
-https://its-software-sikkerhed-90b345.gitlab.io/exercises/13_Gruppe_%C3%B8velse_Udarbejde_Trusselsmodellering_til_web_applikation/#velser
-
 https://its-software-sikkerhed-90b345.gitlab.io/exercises/16_Gruppe_%C3%B8velse_dom%C3%A6ne_modellering/
 
 https://ucl.itslearning.com/plans/courses/24388/plan/797679?BackDestination=3&TopicId=92824

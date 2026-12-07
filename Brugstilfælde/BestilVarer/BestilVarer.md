@@ -1,16 +1,3 @@
-Projektet skal omfatte:
-• En metodisk analyse af applikationens sikkerhed.
-• Identifikation og prioritering af relevante sikkerhedsproblemer.
-• Trusselsmodellering af udvalgte sikkerhedsproblemer.
-• Implementering af relevante sikkerhedsforbedringer.
-• Test og verifikation af de implementerede forbedringer.
-• Dokumentation gennem relevante artefakter og kildekode
-
-Projektet skal afgrænses, prioriteres og kvalificeres på et fagligt begrundet og risikobaseret grundlag.
-
-Den overordnede metode omfatter seks trin:
-Brugstilfælde → Misbrugstilfælde → Risikovurdering → Trusselsmodellering → Implementering af
-sikkerhedsforbedringer → Verifikation
 
 ## Brugstilfælde
 
@@ -141,16 +128,27 @@ Trussel / interaktion: En aitentificeret bruger ændre i sin ordrerforsprøgsel.
 **Udledt sikkerhedskrav:** API'et må ikke stole på priser, rabatter eller ordrebeløb sendt fra klienten, men skal beregne og validere dem på serversiden ud fra autoritative data i databasen.
 
 
-A01:2025 Broken Access Control
-IDOR
-BRUGT TAINT ANALYSIS MED SECURTIY CODE SCAN
-objektmodel: afspejler virkeligheded. her modellerer vi ikke objekterr i programmet. men de ting som systemt skal afspejle i virkleigheden.
-1 stamdata, 2 samlende objekter
-
-domænodel. mere genral oversigt hvilke objekter og klasser syatemt skal indolde???????
-
-
 ## Implementering af sikkerhedsforbedringer
+
+BOLA/IDOR
+
+**Controller Metode sårbar**
+
+<img src="GammelControllerMetode.png" alt="Risikomatrice" width="600" />
+
+**Repository Metode sårbar**
+
+<img src="GammelRepositoryMetode.png" alt="Risikomatrice" width="600" />
+
+**Controller Metode FIXET**
+
+<img src="GammelControllerMetode.png" alt="Risikomatrice" width="600" />
+
+**Repository Metode FIXET**
+
+<img src="GammelRepositoryMetode.png" alt="Risikomatrice" width="600" />
+
+SKRIVE NOGET HER OM HVORFOR DET EN GOD IMPLEMENTERING// VÆGTE DENOP MOD NOGET OWASP ELLER LIGN
 
 Implementering
 Med udgangspunkt i den identificerede risiko (12 – Høj) og STRIDE-truslen Information Disclosure (IDOR / manglende ejerskabskontrol på ordreniveau) har vi implementeret server-side ejerskabskontrol i OrderRepository og opdateret CheckoutController, så ordrer kun udleveres, hvis de tilhører den aktuelt autentificerede bruger. Det sikrer, at et ordre-ID sendt fra klienten ikke i sig selv giver adgang til andres data.
