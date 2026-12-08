@@ -1,4 +1,4 @@
-##Brugstilfælde
+### Brugstilfælde
 **brugstilfælde 3:** kommenterer på en anden brugers blogopslag.
 
 
@@ -105,7 +105,6 @@ Til udarbejdelsen er der anvendt en kvalitativ tilgang, da vi ikke har fuld inds
 
 
 
-Misbrugstilfælde 1
 
 
 MISBRUGSTILFÆLDE 1
@@ -223,15 +222,15 @@ Udledte sikkerhedskrav:
 Applikationen skal forhindre, at kommentarer kan udføre uønsket kode i andre brugeres browsere. Dette skal blandt andet sikres gennem korrekt HTML-kodning af kommentarer og sikker håndtering af brugerinput. Følsomme oplysninger må desuden ikke være tilgængelige for uvedkommende brugere.
 
 
-##Implementering
+## Implementering
 
-![alt text](inde.cshtmlRAWhtml-1.png) ![alt text](index.cshtml.noXSS-1.png)
+![alt text](inde.cshtmlRAWhtml-1.png)
 
 Her blev Html.Raw() brugt til at vise kommentarer på blogindlæg. Det betød, at HTML-kode i kommentarerne blev fortolket af browseren, hvilket kunne gøre det muligt at afvikle skadelig JavaScript-kode hos andre besøgende
 
 
 
-![alt text](index.cshtml.noXSS.png) ![alt text](inde.cshtmlRAWhtml.png)
+![alt text](index.cshtml.noXSS.png)
 
 Html.Raw() er fjernet og erstattet med @response.Contents. Razor sørger nu automatisk for at HTML-enkode kommentarerne, så eventuel HTML- og JavaScript-kode vises som almindelig tekst i stedet for at blive afviklet af browseren.
 
