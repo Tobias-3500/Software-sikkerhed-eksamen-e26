@@ -10,6 +10,7 @@ using System.Linq;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Configuration;
 using WebGoatCore.Exceptions;
+using WebGoatCore.Domain;
 
 namespace WebGoatCore.Controllers
 {
@@ -158,7 +159,70 @@ namespace WebGoatCore.Controllers
             return RedirectToAction("Receipt");
         }
 
-         public IActionResult Receipt(int? id)
+
+public IActionResult Receipt(int? id)
+{
+    var customer = GetCustomerOrAddError();
+    if (customer == null)
+    {
+        return View();
+    }
+
+    var rawOrderId = id ?? HttpContext.Session.GetInt32("OrderId");
+    if (rawOrderId == null)
+    {
+        ModelState.AddModelError(string.Empty, "No order specified. Please try again.");
+        return View();
+    }
+
+    try
+    {
+        var orderId = new OrderId(rawOrderId.Value);
+        var order = _orderRepository.GetOrderByIdForCustomer(orderId, customer.CustomerId);
+        return View(order);
+    }
+    catch (ArgumentOutOfRangeException)
+    {
+        ModelState.AddModelError(string.Empty, "The requested order could not be displayed.");
+        return View();
+    }
+    catch (OrderNotAccessibleException)
+    {
+        ModelState.AddModelError(string.Empty, "The requested order could not be displayed.");
+        return View();
+    }
+}
+
+
+/*
+     public IActionResult Receipt(int? id)
+{
+    var customer = GetCustomerOrAddError();
+    if (customer == null)
+    {
+        return View();
+    }
+
+    var orderId = id ?? HttpContext.Session.GetInt32("OrderId");
+    if (orderId == null)
+    {
+       ModelState.AddModelError(string.Empty, "No order specified. Please try again.");
+        return View();
+    }
+
+    var order = _orderRepository.GetOrderByIdForCustomer(orderId.Value, customer.CustomerId);
+    if (order == null)
+    {
+        ModelState.AddModelError(string.Empty, string.Format("Order {0} was not found.", orderId));
+        return View();
+    }
+
+    return View(order);
+}
+*/
+
+      /*  
+     public IActionResult Receipt(int? id)
 {
     var customer = GetCustomerOrAddError();
     if (customer == null)
@@ -187,6 +251,7 @@ namespace WebGoatCore.Controllers
 
     return View(order);
 }
+*/
 
 /*
         public IActionResult Receipt(int? id)

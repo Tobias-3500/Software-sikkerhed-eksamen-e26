@@ -1,0 +1,28 @@
+name: .NET Unit Tests
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore test project
+        run: dotnet restore WebGoatCore.Tests/WebGoatCore.Tests.csproj -p:NuGetAudit=false
+
+      - name: Run xUnit tests
+        run: dotnet test WebGoatCore.Tests/WebGoatCore.Tests.csproj -p:NuGetAudit=false --no-restore

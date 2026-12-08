@@ -11,16 +11,12 @@ Hændelsesbaseret tilgang...
 
 **Aktiver:** Betalingskort værdier, personlige oplysninger, Varer og leveringsadresse. 
 
-**Forventet resultat:**
-
 
 ## Misbrugstilfælde
 
 **Misbrugstilfælde:**
 
-- Uautoriseret adgang til andre brugeres ordrer, leveringsoplysninger og kortdata.
-
-- Manipulation af ordre- eller prisoplysninger under bestilling (f.eks. ændre varepris til 0 kr. eller ændre leveringsadresse på en eksisterende ordre).
+1. Uautoriseret adgang til andre brugeres ordrer, leveringsoplysninger og kortdata.
 
 **Tilknyttet brugstilfælde: 1**
 
@@ -29,6 +25,17 @@ Hændelsesbaseret tilgang...
 **Forløb:** Den ondsindede aktør tilgår bestillings- eller ordreoversigten i applikationen og forsøger at fremsøge eller tilgå ordrer, der tilhører andre kunder, for derigennem at få vist fortrolige aktiver i form af ordredetaljer, personlige oplysninger, leveringsadresse samt gemte betalingskortoplysninger.
 
 **Konsekvens:** Truslen udgør et direkte brud på fortroligheden af kundernes personlige og finansielle aktiver. Hvis adgangskontrollen på ordreniveau ikke håndhæves korrekt, kan enhver bruger med adgang til systemet potentiel tilgå andre kunders historik og oplysninger.
+
+2. Manipulation af ordre- eller prisoplysninger under bestilling (f.eks. ændre varepris til 0 kr. eller ændre leveringsadresse på en eksisterende ordre).
+
+**Tilknyttet brugstilfælde: 2**
+
+**Forudsætning:** Aktør har adgang til applikationen med brugerkonto og kompetencer inden for misbrug af it-systemer.
+
+**Forløb:** Den ondsindede aktør placerer en ordrer vi hjemmesiden. Inden ordren sendes til systemet ændres der på
+varepris eller anden oplysning for at købe varer til reduceret pris.
+
+**Konsekvens:** Truslen udgør et direkte brud på integriteten af ordrerdetaljer i webshoppen. Hvis ordrerdetaljerne ikke kontrolleres af systemet, kan dette potentielt udnyttes til finansiel svindel.
 
 
 ## Risikovurdering
@@ -63,7 +70,17 @@ Til udarbejdelsen er der anvendt en kvalitativ tilgang, da vi ikke har fuld inds
 
 <img src="RisikoMatrix.png" alt="Risikomatrice" width="600" />
 
-c
+**Misbrugstilfælde 1**
+
+**Konsekvens:** 3 – Alvorligt
+
+**Sandsynlighed:** 4 - Sandsynligt
+
+**begrundelse:** Misbrugstilfældet påvirker fortrologheden af en eller flere ordre med en midlertidig forringelse af bestillingsprocessen (3). Det vurderes som sandsynligt (3), da det foregår i det almindelige bestillingsforløb, og kun kræver en begrænset indsats eller simpel nysgerrighed.
+
+**Beregnet risiko:** 12 Høj
+
+
 
 **Misbrugstilfælde 2**
 
@@ -76,13 +93,12 @@ c
 **Beregnet risiko:** 9 Høj
 
 
-**Håndtering:** Risikoen søges minimeret ved at gå videre til Trusselsmodellering og efterfølgende implementere relevante sikkerhedsforbedringer. 
-
 **Antagelser**
 
 - For brugstilfælde 1 antages det at følsomme oplysninger fremgår via kvittering/ordreroversigten.
 
-- 
+- For brugstilfælde 2 antages det at ordrerdetaljer ikke kontrolleres i systemet.
+
 
 **usikkerhed og manglende viden:**
 
@@ -130,43 +146,63 @@ Trussel / interaktion: En aitentificeret bruger ændre i sin ordrerforsprøgsel.
 
 ## Implementering af sikkerhedsforbedringer
 
-BOLA/IDOR
-
-**Controller Metode sårbar**
+**Hvad er der galt?**: I CheckoutController ligger Receipt metoden hvor en bruger kan angive et vilkårligt id-værdi, som tilsidesætter OrderId fra sessionen, og i OrderRepository slås ordren alene på baggrund af OrderId, uden at kontrollerer, om den tilhører den aktuelle kunde.
 
 <img src="GammelControllerMetode.png" alt="Risikomatrice" width="600" />
 
-**Repository Metode sårbar**
+**manglende Ejerskabskontrol på CustomerId:** Order-modellen har feltet CustomerId, men koden verificere ikke, om order.CustomerID mather den autenficerede kunde.
 
-<img src="GammelRepositoryMetode.png" alt="Risikomatrice" width="600" />
+<img src="CusId.png" alt="Risikomatrice" width="600" />
 
-**Controller Metode FIXET**
+**Usikker fejlhåndtering ved manglende match**: _context.Orders.Single(...) kaster en InvalidOperationException, hvis et opslag ikke rammer præcis én række, i stedet for at håndtere manglende adgang/fund kontrolleret. Tung og unødvendig fejlhåndtering. Giver angriber præg om ordren eksistere.
+
+
+<img src="fejl.png" alt="Risikomatrice" width="600" />
+
+**Manglende værdi-invarians ved indgang:** Ugyldige ordrenumre (f.eks. 0 eller negative tal) stoppes ikke tidligt med et tydeligt domæneprimitiv.
+
+
+**STRIDE & OWASP Top 10:** Knyttet til Broken Access Control / Information Disclosure, fordi en bruger kan tilgå andres ordre-, leverings- og betalingsoplysninger.
+
+**Fagligt grundlag**
+
+For at sikre en metodisk begrundet løsning tog vi udgangspunkt i OWASP ASVS Application Security standard 5.0.0 (v5.0.0-8.2.2 og v5.0.0-8.3.1), som stiller krav om adgangskontrol på objektniveau i et betroet serverlag. Til selve kodeimplementeringen fulgte vi anbefalingerne fra OWASP Insecure Direct Object Reference Prevention Cheat Sheet, hvor opslaget på ordren (Receipt / GetOrderById) begrænses til den autentificerede brugers egne ordrer.
+
+ **OWASP ASVS 5.0.0 krav 8.2.2**:Adgang til specifikke dataobjekter (Order) skal begrænses til brugere med eksplicit tilladelse/ejerskab for at afhjælpe IDOR og BOLA.
+
+ <img src="8.2.2.png" alt="Risikomatrice" width="600" />
+
+ **OWASP ASVS 5.0.0 krav 8.3.1:** Autorisationsregler skal håndhæves i et betroet serverlag (controller/repository) og ikke bero på værdier, brugeren selv kan manipulere.
+
+<img src="3.3.1.png" alt="Risikomatrice" width="600" />
+
+**OWASP Insecure Direct Object Reference Prevention Cheat Sheet:** Opslag skal begrænses til den aktuelle brugers egne objekter ud fra en betroet server-identitet, og forespørgsler uden ejerskab skal afvises sikkert uden at afsløre, om ordren findes hos en anden bruger.
+
+**Secure by Design (domæneprimitiver, domæneexceptions og neutral fejlhåndtering):** I stedet for at lade rå værdier og generiske framework-exceptions drive flowet indfører vi et OrderId-domæneprimitiv (> 0), en domænespecifik OrderNotAccessibleException (arvet fra AbstractWebGoatException) og en klar adskillelse mellem interne fejloplysninger og brugervendte beskeder.
+
+
+
+**Identificér kunden sikkert på serversiden:** CheckoutController.Receipt bruger GetCustomerOrAddError() til at finde den aktuelle kunde via _userManager.GetUserName(User) og _customerRepository.GetCustomerByUsername(username) og stopper med fejl i ModelState, hvis kunden ikke kan identificeres.
 
 <img src="GammelControllerMetode.png" alt="Risikomatrice" width="600" />
 
-**Repository Metode FIXET**
+
+<img src="ConCon.png" alt="Risikomatrice" width="600" />
+
+**Håndhæv værdi-invarians med OrderId:** Når et ordrenummer er fundet (id eller session), pakkes det ind i domæneprimitivet OrderId (readonly record struct), som kræver value > 0 og ellers kaster ArgumentOutOfRangeException.
+
+<img src="pri.png" alt="Risikomatrice" width="600" />
+
+**Bind ordreopslaget til både orderId og customerId:** OrderRepository.GetOrderByIdForCustomer(OrderId orderId, string customerId) bruger .SingleOrDefault(o => o.OrderId == orderId.Value && o.CustomerId == customerId) i stedet for .Single(...).
 
 <img src="GammelRepositoryMetode.png" alt="Risikomatrice" width="600" />
 
-SKRIVE NOGET HER OM HVORFOR DET EN GOD IMPLEMENTERING// VÆGTE DENOP MOD NOGET OWASP ELLER LIGN
 
-Implementering
-Med udgangspunkt i den identificerede risiko (12 – Høj) og STRIDE-truslen Information Disclosure (IDOR / manglende ejerskabskontrol på ordreniveau) har vi implementeret server-side ejerskabskontrol i OrderRepository og opdateret CheckoutController, så ordrer kun udleveres, hvis de tilhører den aktuelt autentificerede bruger. Det sikrer, at et ordre-ID sendt fra klienten ikke i sig selv giver adgang til andres data.
+<img src="RepNew.png" alt="Risikomatrice" width="600" />
 
-Verifikation og begrænsninger
-Vi har verificeret ændringen ved at teste applikationen efter implementeringen. Resultaterne dokumenterer, at ejerskabskontrollen blokerer uautoriseret opslag af ordrer. Verifikationen har den begrænsning, at 
+**Kast domæneexception og vis en neutral besked til brugeren:** Hvis ingen ordre matcher både OrderId og CustomerId, kastes OrderNotAccessibleException (med OrderId og CustomerId til intern kontekst/test/logning). I Receipt fanges både ArgumentOutOfRangeException og OrderNotAccessibleException, og brugeren får en neutral besked i ModelState ("The requested order could not be displayed.") uden at afsløre, om ordren findes hos en anden kunde.
 
-
-
-
-
-
-
-
-
-
-
-
+<img src="excep.png" alt="Risikomatrice" width="600" />
 
 
 <br>
@@ -181,10 +217,16 @@ Vi har verificeret ændringen ved at teste applikationen efter implementeringen.
 <br>
 <br>
 <br>
+skrive ind en unique identifer havde været bedre men er uden for scope hr lavet et domin primitive
 
+Handling failures securlet dan bergh reference secure by design
+
+Vi har at gøre med en Business exception. da vi forsøger at brydde en domæneregel.
+bør have en technical exception also?'
+lave e domain exception?
+timeout tid på den
 
 UNIT TESTS?
-data flow diagram?
 data classificaition?
 SDLC secure developmen lifecykle
 ISO/IEC 27005
@@ -252,22 +294,6 @@ og hvilke interessenter, der skal underrettes,
 samt at man i forbindelse med konsekvensanalysen skal tage udgangspunkt i den persons interesser, som data omhandler, i stedet
 for organisationens interesser. 
 
-hva er der han har lagt ud ocatve allegro
-
-DREAD er et akronym for
-• Damage – Hvor alvorlig er truslen?
-• Reproducibility – Hvor let er det at
-gentage truslen?
-• Exploitability – Hvor krævende er det
-at udføre truslen?
-• Affected users – Hvor mange brugere
-vil blive berørt af truslen?
-• Discoverability – Hvor let er det at
-opdage truslen?
-DREAD kan anvendes som et alternativ til
-den tidligere beskrevne vurderingsmodel
-(hvor man kigger på konsekvens og sandsynlighed) til at vurdere trusler og ka
-
 OWASP Risk Rating Methodology
 
 Erhvervsstyrelsens
@@ -275,4 +301,3 @@ IT-risikovurderingsværktøj
 i risikostying doc er der eksmepler nederst røv fedt
 ISO 27005 lol til det her
 
-De sidste 5 CICD pipeline / unit tests

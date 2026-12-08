@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Globalization;
 using System.Threading;
+using WebGoatCore.Domain;
+using WebGoatCore.Exceptions;
 
 namespace WebGoatCore.Data
 {
@@ -19,15 +21,26 @@ namespace WebGoatCore.Data
             _customerRepository = customerRepository;
         }
 
-          public Order? GetOrderByIdForCustomer(int orderId, string customerId)
-{
-    return _context.Orders.SingleOrDefault(o => o.OrderId == orderId && o.CustomerId == customerId);
-}
 
+
+public Order GetOrderByIdForCustomer(OrderId orderId, string customerId)
+    {
+        var order = _context.Orders.SingleOrDefault(o => o.OrderId == orderId.Value && o.CustomerId == customerId);
+
+        if (order == null)
+        {
+            throw new OrderNotAccessibleException(orderId.Value, customerId);
+        }
+
+        return order;
+    }
+    
+/*
         public Order GetOrderById(int orderId)
         {
             return _context.Orders.Single(o => o.OrderId == orderId);
         }
+        */
 
         public int CreateOrder(Order order)
         {
