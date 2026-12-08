@@ -20,9 +20,9 @@ jobs:
           dotnet-version: |
             8.0.x
             10.0.x
-
+            
       - name: Restore test project
-        run: dotnet restore WebGoatCore.Tests/WebGoatCore.Tests.csproj -p:NuGetAudit=false
+        run: dotnet restore WebGoat.NET/WebGoatCore.Tests/WebGoatCore.Tests.csproj -p:NuGetAudit=false
 
       - name: Run xUnit tests
-        run: dotnet test WebGoatCore.Tests/WebGoatCore.Tests.csproj -p:NuGetAudit=false --no-restore
+        run: dotnet test WebGoat.NET/WebGoatCore.Tests/WebGoatCore.Tests.csproj -p:NuGetAudit=false --no-restore
