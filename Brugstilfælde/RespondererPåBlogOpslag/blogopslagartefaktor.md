@@ -108,7 +108,7 @@ Til udarbejdelsen er der anvendt en kvalitativ tilgang, da vi ikke har fuld inds
 
 
 MISBRUGSTILFÆLDE 1
-**Konsekvens:** 3 – alvorligt
+**Konsekvens:** 4 – alvorligt
 
 
 **Sandsynlighed:** 4 - sandsynligt
@@ -118,7 +118,7 @@ MISBRUGSTILFÆLDE 1
 Da misbrugdstilfælder forgår under almindelige blogopslagsforløb, og kun kræver brgrænset undstas fra aktøren.
 
 
-**Beregnet risiko:** 12 Høj
+**Beregnet risiko:** 16 Høj
 
 
 **Håndtering:** Risikoen forsøges minimeret ved at gå videre til Trusselsmodellering og efterfølgende implementere relevante sikkerhedsforbedringer.
