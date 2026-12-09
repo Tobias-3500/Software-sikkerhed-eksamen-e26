@@ -254,3 +254,11 @@ Her blev Html.Raw() brugt til at vise blogindlæggets indhold. Det betyder, at H
 
 Html.Raw() er fjernet og erstattet med @Model.Contents. Razor sørger nu automatisk for at HTML-enkode indholdet, så HTML-kode vises som almindelig tekst i stedet for at blive fortolket og afviklet af browseren.
 
+
+## Verificering
+
+Før implementering 
+![alt text](FørRettelse.png)
+
+Efter implementering
+![alt text](Efter>Rettelse.png)
