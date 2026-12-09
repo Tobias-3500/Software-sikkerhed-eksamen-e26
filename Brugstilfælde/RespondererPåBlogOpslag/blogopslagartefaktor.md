@@ -261,4 +261,4 @@ Før implementering
 ![alt text](FørRettelse.png)
 
 Efter implementering
-![alt text](Efter>Rettelse.png)
+![alt text](EfterRettelse.png)
