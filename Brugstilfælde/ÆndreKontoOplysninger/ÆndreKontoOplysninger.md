@@ -83,13 +83,11 @@ Risikovurderingen tager udgangspunkt i sandsynlighed og konsekvens med inspirati
 
 ### Risikovurdering af misbrugstilfældet
 
-- **Konsekvens:** [Fastlægges af projektgruppen]
-- **Sandsynlighed:** [Fastlægges af projektgruppen]
-- **Risikoscore:** [Konsekvens × sandsynlighed]
+- **Konsekvens:** 2
+- **Sandsynlighed:** 3
+- **Risikoscore:** 6
 
 **Begrundelse:** Vurderingen skal tage udgangspunkt i, hvilke felter der kan påvirkes, hvor let en bruger kan omgå eventuel browservalidering, om serveren afviser ugyldigt input, og hvilke følger ugyldige data kan have for applikationen.
-
-> **Bemærkning:** De tidligere risikoscorer på 6 vedrørte uautoriseret adgang til eller ændring af andre brugeres oplysninger. De bør ikke automatisk genbruges for dette ændrede misbrugstilfælde. Projektgruppen skal foretage og begrunde en ny vurdering.
 
 ---
 
@@ -132,7 +130,7 @@ For at reducere risikoen for, at ugyldige eller uventede data bliver gemt, er de
 
 Felterne manglede de relevante begrænsninger for, hvilke værdier brugeren kunne indsende. Et firmanavn kunne eksempelvis være tomt eller overskride den forventede længde.
 
-![Inputvalidering før rettelsen](./inputvalidering%20fejl.png)
+![Inputvalidering før rettelsen](FørRettelse.png)
 
 ### Efter implementeringen
 
@@ -150,7 +148,7 @@ I `AccountController` kontrollerer `ModelState.IsValid`, om de indsendte værdie
 
 I formularens `.cshtml`-fil anvendes `asp-validation-for` til at vise fejl ved de enkelte felter. `_ValidationScriptsPartial` indlæser jQuery Validation og Unobtrusive Validation, så fejl også kan vises i browseren. Server-side valideringen er dog den afgørende sikkerhedskontrol, fordi client-side validering kan omgås.
 
-![Inputvalidering efter rettelsen](./inputvalidering%20rettet.png)
+![Inputvalidering efter rettelsen](EfterRettelse.png)
 
 ### Sikkerhedsmæssig betydning
 
