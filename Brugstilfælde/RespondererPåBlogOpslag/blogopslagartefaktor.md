@@ -108,7 +108,7 @@ Til udarbejdelsen er der anvendt en kvalitativ tilgang, da vi ikke har fuld inds
 
 
 MISBRUGSTILFÆLDE 1
-**Konsekvens:** 4 – alvorligt
+**Konsekvens:** 4 – farlig
 
 
 **Sandsynlighed:** 4 - sandsynligt
