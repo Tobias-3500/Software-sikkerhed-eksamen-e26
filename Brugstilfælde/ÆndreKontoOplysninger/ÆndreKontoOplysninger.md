@@ -94,93 +94,37 @@ De mest relevante trusler for dette brugstilfælde er Information Disclosure og 
 
 ## 5. Implementering – Bruger ændrer sine kontooplysninger
 
-### 5.1 Beskyttelse mod CSRF
 
-- **Fil:** `AccountController.cs`
-- **Placering:** På POST-metoden, der håndterer ændring af kontooplysninger.
+For at forebygge ugyldige eller uhensigtsmæssige data er der implementeret server-side inputvalidering i ChangeAccountInfoViewModel.cs.
 
-```csharp
-[HttpPost]
-[ValidateAntiForgeryToken]
-```
+Før implementeringen:
+Felterne manglede begrænsninger for, hvilke værdier brugeren kunne indsende. Det betød eksempelvis, at et firmanavn kunne være tomt eller overskride den forventede længde
 
-**Forklaring:**
 
-`[ValidateAntiForgeryToken]` beskytter mod Cross-Site Request Forgery (CSRF). Det sikrer, at en angriber ikke kan få en bruger til ubevidst at sende en formular, som ændrer brugerens kontooplysninger. Serveren kontrollerer, at formularen indeholder et gyldigt anti-forgery-token.
+![alt text](<inputvalidering fejl.png>)
 
-### 5.2 Begrænsning af adgang til egne oplysninger
 
-- **Fil:** `AccountController.cs`
-- **Placering:** På metoden, der håndterer ændring af kontooplysninger.
+Efter implementeringen:
+Der er tilføjet Data Annotations i form af [Required] og [StringLength] til felterne i ViewModel. Det sikrer, at firmanavnet er påkrævet, og at brugernes input overholder de fastsatte længdebegrænsninger.
 
-```csharp
-[Authorize]
-```
 
-Brugerens identitet hentes fra serverens login-session:
+**Uden sårbarhed**
+Rettelse: Der er tilføjet [Required] og [StringLength] til felterne i ViewModel. Det sikrer, at ugyldige eller for lange værdier afvises, inden oplysningerne gemmes i databasen.
 
-```csharp
-var username = _userManager.GetUserName(User);
-```
 
-**Forklaring:**
+![alt text](<inputvalidering rettet.png>)
 
-`[Authorize]` sikrer, at kun autentificerede brugere kan tilgå funktionen. Ved at hente brugerens identitet fra ASP.NET Identity på serveren sikres det, at brugeren kun får adgang til sine egne kundeoplysninger. Det begrænser risikoen for IDOR (Insecure Direct Object Reference), hvor en bruger forsøger at tilgå en anden brugers oplysninger.
 
-### 5.3 Beskyttelse af autentificeringscookies
 
-- **Fil:** `Startup.cs`
-- **Placering:** I `ConfigureServices`.
+Controllerens eksisterende ModelState.IsValid kontrollerer valideringen, inden oplysningerne gemmes. Hvis inputtet ikke overholder reglerne, bliver oplysningerne ikke gemt.
 
-```csharp
-services.ConfigureApplicationCookie(options =>
-{
-    options.Cookie.HttpOnly = true;
-});
-```
+Kodeeksempel – før og efter
 
-**Forklaring:**
+Indsæt her screenshots af koden før og efter implementeringen.
 
-`HttpOnly` beskytter autentificeringscookien mod at blive læst af JavaScript i browseren. Det gør det sværere for en angriber at stjæle brugerens sessionscookie gennem eksempelvis Cross-Site Scripting (XSS). Det hjælper med at beskytte brugerens login-session og dermed adgangen til personlige oplysninger.
+Sikkerhedsmæssig betydning
 
-### 5.4 Server-side validering
-
-- **Fil:** `ChangeAccountInfoViewModel.cs`
-- **Placering:** På de eksisterende properties i ViewModel-klassen.
-
-```csharp
-using System.ComponentModel.DataAnnotations;
-```
-
-Eksempel på validering:
-
-```csharp
-[Required]
-[StringLength(100)]
-public string CompanyName { get; set; }
-
-[Required]
-[StringLength(100)]
-public string ContactTitle { get; set; }
-
-[Required]
-[StringLength(200)]
-public string Address { get; set; }
-
-[Required]
-[StringLength(100)]
-public string City { get; set; }
-
-[StringLength(100)]
-public string Region { get; set; }
-
-[StringLength(20)]
-public string PostalCode { get; set; }
-
-[Required]
-[StringLength(100)]
-public string Country { get; set; }
-```
+Inputvalideringen reducerer risikoen for, at ugyldige eller uventede data bliver gemt i systemet. Den sikrer samtidig, at data overholder de definerede krav, inden de behandles og gemmes.
 
 **Forklaring:**
 
