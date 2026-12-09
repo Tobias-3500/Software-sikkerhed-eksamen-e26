@@ -130,26 +130,6 @@ Inputvalideringen reducerer risikoen for, at ugyldige eller uventede data bliver
 
 Ved hjælp af Data Annotations udføres server-side validering af brugerens indtastede oplysninger. `[Required]` sikrer, at obligatoriske felter ikke efterlades tomme, mens `[StringLength]` begrænser længden af de indtastede værdier. Det beskytter mod ugyldige eller uventet lange input.
 
-### 5.5 Logning af kontoændringer
-
-- **Fil:** `AccountController.cs`
-- **Placering:** Umiddelbart efter at ændringerne er gemt i databasen.
-
-```csharp
-_logger.LogInformation(
-    "User {Username} changed account information at {Timestamp}",
-    username,
-    DateTime.UtcNow
-);
-```
-
-**Forklaring:**
-
-Logning gør det muligt at registrere, hvem der har ændret kundeoplysninger, og hvornår ændringen fandt sted. Det giver mulighed for efterfølgende kontrol og undersøgelse af mistænkelig aktivitet.
-
-### Samlet sikkerhedsformål
-
-Implementeringen skal sikre, at brugere kun kan tilgå og ændre deres egne kontooplysninger. Derudover beskytter den mod CSRF, reducerer risikoen for sessionsmisbrug, validerer brugerinput og gør det muligt at spore ændringer gennem logning.
 
 ## 6. Verifikation
 
