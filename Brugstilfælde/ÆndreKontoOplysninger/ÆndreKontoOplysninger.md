@@ -1,5 +1,5 @@
-Brugstilfælde 2 – Bruger ændrer sine kontooplysninger
-Brugstilfælde
+#Brugstilfælde 2 – Bruger ændrer sine kontooplysninger
+##Brugstilfælde
 
 En bruger logger ind på systemet og ændrer sine egne kontooplysninger. Det kan eksempelvis være virksomhed, kontaktperson, adresse, by, postnummer og land.
 
@@ -18,7 +18,7 @@ Artefakter
 
     Personlige oplysninger
 
-Misbrugstilfælde
+##Misbrugstilfælde
 
 Der identificeres to relevante misbrugstilfælde:
 Misbrugstilfælde 1: Uautoriseret adgang til andre brugeres oplysninger
@@ -27,7 +27,7 @@ En angriber forsøger at få adgang til en anden brugers personlige oplysninger 
 Misbrugstilfælde 2: Uautoriseret ændring af andre brugeres oplysninger
 
 En angriber forsøger at ændre en anden brugers kontooplysninger uden tilladelse. Det kan eksempelvis ske ved at manipulere data, som sendes fra browseren til serveren.
-3. Risikovurdering
+##Risikovurdering
 
 Risikovurderingen tager udgangspunkt i sandsynlighed og konsekvens med inspiration fra ISO 27005.
 Konsekvensskala
@@ -63,7 +63,7 @@ Misbrugstilfælde 2 – Uautoriseret ændring af andre brugeres oplysninger
 Begrundelse: Uautoriserede ændringer kan påvirke kundernes oplysninger og systemets dataintegritet. Risikoen reduceres af, at systemet kun opdaterer de felter, der er defineret i ViewModel, og identificerer kunden ud fra den aktuelle bruger.
 
 Begge misbrugstilfælde vurderes samlet til moderat risiko. Der er dog fortsat behov for at undersøge blandt andet CSRF-beskyttelse, cookieindstillinger og inputvalidering.
-4. Trusselsmodellering
+##Trusselsmodellering
 
 Trusselsmodelleringen tager udgangspunkt i de mulige trusler, der kan opstå, når en bruger ændrer sine kontooplysninger.
 
@@ -79,7 +79,7 @@ D – Denial of Service 	En angriber forsøger at gøre systemet utilgængeligt.
 E – Elevation of Privilege 	En bruger forsøger at opnå flere rettigheder end tilladt. 	Kan give mulighed for at udføre handlinger, som brugeren ikke har tilladelse til.
 
 De mest relevante trusler for dette brugstilfælde er Information Disclosure og Tampering, da de direkte vedrører henholdsvis uautoriseret adgang til og ændring af kundeoplysninger.
-5. Implementering – Bruger ændrer sine kontooplysninger
+##Implementering – Bruger ændrer sine kontooplysninger
 
 For at forebygge ugyldige eller uhensigtsmæssige data er der implementeret server-side inputvalidering i ChangeAccountInfoViewModel.cs.
 
@@ -106,7 +106,7 @@ Inputvalideringen reducerer risikoen for, at ugyldige eller uventede data bliver
 Forklaring:
 
 Ved hjælp af Data Annotations udføres server-side validering af brugerens indtastede oplysninger. [Required] sikrer, at obligatoriske felter ikke efterlades tomme, mens [StringLength] begrænser længden af de indtastede værdier. Det beskytter mod ugyldige eller uventet lange input.
-6. Verifikation
+##Verifikation
 
 Sikkerhedsforanstaltningerne verificeres gennem test af de relevante funktioner.
 
